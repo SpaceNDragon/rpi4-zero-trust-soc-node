@@ -1,0 +1,13 @@
+name: Trivy IaC Security Scan
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'config'
+          scan-ref: './docker'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '0'

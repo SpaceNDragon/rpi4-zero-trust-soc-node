@@ -1,0 +1,7 @@
+services:
+  immich-machine-learning:
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1200M
